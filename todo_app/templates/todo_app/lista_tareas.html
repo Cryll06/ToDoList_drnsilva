@@ -1,0 +1,29 @@
+<h1>Tareas pendientes</h1>
+
+<a href="{% url 'crear_tarea' %}">Nueva Tarea</a>
+
+<ul>
+    {% for tarea in tareas %}
+        <li style="{% if tarea.completada %}text-decoration: line-through; color: gray;{% endif %}">
+            <strong>{{ tarea.titulo }}</strong> - {{ tarea.descripcion|default:"Sin descripción" }}
+
+            <form action="{% url 'completar_tarea' tarea.pk %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit">
+                    {% if tarea.completada %}
+                        Desmarcar
+                    {% else %}
+                        Completar
+                    {% endif %}
+                </button>
+            </form>
+
+            <form action="{% url 'eliminar_tarea' tarea.pk %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" onclick="return confirm('¿Estás seguro de que quieres eliminar esta tarea?');">Eliminar</button>
+            </form>
+        </li>
+    {% empty %}
+        <li>No tienes tareas, create una oye</li>
+    {% endfor %}
+</ul>
